@@ -1,0 +1,5 @@
+lag_rule,set,role,years_span,tows_in_years,tows,positives,years_used,first_resp_year,last_resp_year,tows_2009on,pos_2009on,models,set_note,models_ranked,aicc_undefined,not_fitted,within_2,separation,singular_fits,best_model,best_weight,reference_model,reference_rank,reference_delta
+lag 3,P1,result,1983-2016,31,31,13,19,1983,2016,10,2,256,"",256,0,0,9,0,228,sst_wint_SBNMS,0.0564417872914086,(none),29,3.57643640166909
+lag 3,P2,check on P1,1983-2008,21,21,11,14,1983,2008,0,0,128,"",128,0,0,5,0,128,conn_F22,0.0960864196410432,(none),4,1.33775169568585
+lag 4,P1,result,1983-2016,31,31,13,19,1983,2016,10,2,256,"",256,0,0,3,0,219,sst_wint_SBNMS,0.0818588713416285,(none),16,3.57643640166909
+lag 4,P2,check on P1,1983-2008,21,21,11,14,1983,2008,0,0,128,"",128,0,0,6,0,128,(none),0.118521101307856,(none),1,0

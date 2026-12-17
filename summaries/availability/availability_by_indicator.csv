@@ -1,0 +1,35 @@
+lag_rule,variable,family,hypothesis,grain,lag,native_years,n_native,native_gaps,years,tows,positives,years_pre2009,tows_pre2009,pos_pre2009,years_2009on,tows_2009on,pos_2009on,first_resp_year,last_resp_year
+lag 3,sst_wint_SBNMS,local thermal,F,year,0,1983-2025,43,"",22,34,15,14,21,11,8,13,4,1983,2025
+lag 3,bottemp_spr,local thermal,G,tow,0,1968-2024,29,"1969,1971,1974,1976,1978,1980,1984,1985,1986,1990,1991,1994,1996,1997,1999,2000,2001,2004,2010,2014,2015,2016,2017,2018,2019,2020,2021,2023",29,36,16,23,27,13,6,9,3,1968,2024
+lag 3,bio_EM36,upstream prey,A,year,3,1999-2024,26,"",14,22,7,6,9,3,8,13,4,2002,2025
+lag 3,bio_EM40,upstream prey,A,year,3,1999-2024,26,"",14,22,7,6,9,3,8,13,4,2002,2025
+lag 3,ci_WBTS,upstream prey,A,year,3,2004-2026,23,"",10,15,6,2,2,2,8,13,4,2007,2025
+lag 3,ci_CMTS,upstream prey,A,year,3,2008-2026,19,"",7,10,3,0,0,0,7,10,3,2011,2025
+lag 3,cpr_cfin_WGoM,local prey,A,year,3,1961-2013,50,"1975,1976,1977",27,40,16,22,30,14,5,10,2,1968,2016
+lag 3,mwra_F22,station prey,A,year,3,2000-2024,25,"",13,20,7,5,7,3,8,13,4,2003,2025
+lag 3,conn_S36,connectivity,E,year,3,1978-2016,39,"",21,33,15,16,23,13,5,10,2,1981,2016
+lag 3,conn_S40,connectivity,E,year,3,1978-2016,39,"",21,33,15,16,23,13,5,10,2,1981,2016
+lag 3,conn_F22,connectivity,E,year,3,1978-2016,39,"",21,33,15,16,23,13,5,10,2,1981,2016
+lag 3,conn_WBTS,connectivity,E,year,3,1978-2016,39,"",21,33,15,16,23,13,5,10,2,1981,2016
+lag 3,conn_CMTS,connectivity,E,year,3,1978-2016,39,"",21,33,15,16,23,13,5,10,2,1981,2016
+lag 3,accum_S36,supply (prey x conn),E,year,3,1999-2016,18,"",11,19,5,6,9,3,5,10,2,2002,2016
+lag 3,accum_S40,supply (prey x conn),E,year,3,1999-2016,18,"",11,19,5,6,9,3,5,10,2,2002,2016
+lag 3,accum_WBTS,supply (prey x conn),E,year,3,2004-2016,13,"",7,12,4,2,2,2,5,10,2,2007,2016
+lag 3,accum_CMTS,supply (prey x conn),E,year,3,2008-2016,9,"",4,7,1,0,0,0,4,7,1,2011,2016
+lag 4,sst_wint_SBNMS,local thermal,F,year,0,1983-2025,43,"",22,34,15,14,21,11,8,13,4,1983,2025
+lag 4,bottemp_spr,local thermal,G,tow,0,1968-2024,29,"1969,1971,1974,1976,1978,1980,1984,1985,1986,1990,1991,1994,1996,1997,1999,2000,2001,2004,2010,2014,2015,2016,2017,2018,2019,2020,2021,2023",29,36,16,23,27,13,6,9,3,1968,2024
+lag 4,bio_EM36,upstream prey,A,year,4,1999-2024,26,"",13,20,7,5,7,3,8,13,4,2003,2025
+lag 4,bio_EM40,upstream prey,A,year,4,1999-2024,26,"",13,20,7,5,7,3,8,13,4,2003,2025
+lag 4,ci_WBTS,upstream prey,A,year,4,2004-2026,23,"",9,14,5,1,1,1,8,13,4,2008,2025
+lag 4,ci_CMTS,upstream prey,A,year,4,2008-2026,19,"",6,9,2,0,0,0,6,9,2,2012,2025
+lag 4,cpr_cfin_WGoM,local prey,A,year,4,1961-2013,50,"1975,1976,1977",26,39,15,21,29,13,5,10,2,1968,2016
+lag 4,mwra_F22,station prey,A,year,4,2000-2024,25,"",12,19,7,4,6,3,8,13,4,2005,2025
+lag 4,conn_S36,connectivity,E,year,4,1978-2016,39,"",20,32,14,15,22,12,5,10,2,1982,2016
+lag 4,conn_S40,connectivity,E,year,4,1978-2016,39,"",20,32,14,15,22,12,5,10,2,1982,2016
+lag 4,conn_F22,connectivity,E,year,4,1978-2016,39,"",20,32,14,15,22,12,5,10,2,1982,2016
+lag 4,conn_WBTS,connectivity,E,year,4,1978-2016,39,"",20,32,14,15,22,12,5,10,2,1982,2016
+lag 4,conn_CMTS,connectivity,E,year,4,1978-2016,39,"",20,32,14,15,22,12,5,10,2,1982,2016
+lag 4,accum_S36,supply (prey x conn),E,year,4,1999-2016,18,"",10,17,5,5,7,3,5,10,2,2003,2016
+lag 4,accum_S40,supply (prey x conn),E,year,4,1999-2016,18,"",10,17,5,5,7,3,5,10,2,2003,2016
+lag 4,accum_WBTS,supply (prey x conn),E,year,4,2004-2016,13,"",6,11,3,1,1,1,5,10,2,2008,2016
+lag 4,accum_CMTS,supply (prey x conn),E,year,4,2008-2016,9,"",3,6,0,0,0,0,3,6,0,2012,2016

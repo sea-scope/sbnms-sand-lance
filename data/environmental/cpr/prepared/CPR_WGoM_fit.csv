@@ -1,0 +1,2 @@
+"n_samples","n_bio_years","dev_expl_pct","doy_edf","tweedie_p","night_over_day","night_day_lo","night_day_hi","night_day_p","uniformity_p","dispersion_p","dispersion_ratio","zeroinfl_p","obs_zeros"
+423,50,50.4,6.68,1.703,1.962,1.388,2.774,0.00016,0.554,0.004,2.95,0.094,79

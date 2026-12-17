@@ -1,0 +1,38 @@
+# R session files
+.Rhistory
+.RData
+.Rproj.user/
+
+# MWRA zooplankton data (not public). The workbooks live outside the repo
+# (settings.R); R/03_mwra/01_ingest_mwra.R extracts them to raw/, which is
+# never committed. The prepared MWRA tables (the seasonal curve, event
+# anomalies and annual index) are committed.
+/data/environmental/mwra/raw/
+F22_F29.xlsx
+MWRA_data.xlsx
+zpkton_profile*.xlsx
+cfin_ctd*.xlsx
+
+# Station F29 (Center for Coastal Studies, Cape Cod Bay) is in the same
+# workbook. Its figures (plots/mwra/MWRA_F29_*) are committed; its prepared
+# tables are not.
+/data/environmental/mwra/prepared/MWRA_F29_*
+
+# An earlier derived extract of the survey, superseded by the NEFSC tables in
+# inputs/nefsc_survey/
+*Fall_Spring_survey_data*.xlsx
+
+# Rebuilt on the first run (bathymetry download)
+/cache/
+
+# Old versions, working notes and superseded scripts, kept locally
+/_archive/
+
+# Word copies of the markdown docs (regenerate with quarto/pandoc)
+*.docx
+~$*
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

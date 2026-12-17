@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sand lance on Stellwagen Bank: Calanus supply, winter temperature and the trawl record</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+    line-height: 1.6;
+  }
+  header {
+    background: #1d3a52;
+    color: #fff;
+    padding: 2.5rem 1rem 2rem;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 1rem; }
+  header .wrap { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  header .text { flex: 1 1 480px; }
+  header h1 { font-size: 1.75rem; line-height: 1.3; margin-bottom: 0.6rem; }
+  header .authors { font-size: 0.98rem; color: rgba(255,255,255,0.88); }
+  header .venue { font-size: 0.9rem; color: rgba(255,255,255,0.7); margin-top: 0.3rem; }
+  header .art { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+  header .art .disc { background: #fff; border-radius: 10px; padding: 0.3rem 0.8rem; }
+  header .art img.fish { width: 230px; max-width: 60vw; height: 80px; object-fit: cover; display: block; }
+  header .art img.calanus { width: 170px; max-width: 45vw; display: block; }
+  nav.toc {
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  nav.toc .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.4rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.88rem;
+  }
+  nav.toc a {
+    color: #345;
+    text-decoration: none;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+  }
+  nav.toc a:hover { background: #eef2f5; }
+  main { padding: 1.5rem 0 3rem; }
+  section {
+    background: #fff;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.4rem;
+    scroll-margin-top: 3.2rem;
+  }
+  h2 { font-size: 1.35rem; color: #1d3a52; margin-bottom: 0.8rem; }
+  h3 { font-size: 1.05rem; color: #1d3a52; margin: 1.3rem 0 0.5rem; }
+  p { margin-bottom: 0.8rem; }
+  ul { margin: 0 0 0.9rem 1.3rem; }
+  li { margin-bottom: 0.3rem; }
+  a { color: #1f6fb2; }
+  figure { margin: 1.1rem 0 1.2rem; }
+  figure img { width: 100%; height: auto; display: block; border: 1px solid #eee; border-radius: 4px; background: #fff; }
+  figcaption { font-size: 0.88rem; color: #555; margin-top: 0.45rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+  .pair figure { margin: 0; }
+  .pair-wide { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; align-items: start; }
+  .pair-wide figure { margin: 0; }
+  @media (max-width: 700px) { .pair, .pair-wide { grid-template-columns: 1fr; } }
+  .narrow img { max-width: 560px; margin: 0 auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 0.4rem 0 1rem; }
+  th, td { border-bottom: 1px solid #e4e4e4; padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+  th { background: #f3f6f8; }
+  td.num, th.num { text-align: right; }
+  .hyp { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 0.6rem 0 1rem; }
+  @media (max-width: 700px) { .hyp { grid-template-columns: 1fr; } }
+  .hyp div { background: #f3f6f8; border-radius: 6px; padding: 0.7rem 0.9rem; font-size: 0.95rem; }
+  .hyp div strong { color: #1d3a52; display: block; margin-bottom: 0.2rem; }
+  .link-box {
+    background: #eef4f9;
+    border-left: 4px solid #1f6fb2;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.92rem;
+    margin: 0.6rem 0 1rem;
+  }
+  .key {
+    background: #f7f7f2;
+    border-left: 4px solid #c8a52e;
+    padding: 0.7rem 1rem;
+    margin: 0.8rem 0 1rem;
+  }
+  .key p:last-child, .key ul:last-child { margin-bottom: 0; }
+  code { font-size: 0.88em; background: #f2f2f2; padding: 0.05rem 0.3rem; border-radius: 3px; }
+  footer { font-size: 0.88rem; color: #555; padding: 0 0 3rem; }
+  footer p { margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="text">
+      <h1>Sand lance on Stellwagen Bank: <em>Calanus</em> supply, winter temperature and the limits of the trawl record</h1>
+      <div class="authors">Cameron Thompson (NERACOOS), with collaborators at Woods Hole Oceanographic Institution, Stellwagen Bank National Marine Sanctuary and the University of Maine (<a href="#team" style="color:#fff">project team</a>)</div>
+      <div class="venue">NOAA Climate Program Office project: Vulnerability of Stellwagen Bank National Marine Sanctuary to climate-driven zooplankton changes in the Gulf of Maine</div>
+    </div>
+    <div class="art">
+      <div class="disc"><img class="fish" src="site/img/sand_lance.png" alt="Northern sand lance illustration"></div>
+      <div class="disc"><img class="calanus" src="site/img/calanus_finmarchicus.png" alt="Calanus finmarchicus"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#bank">Stellwagen Bank</a>
+    <a href="#calanus">Sand lance and <em>Calanus</em></a>
+    <a href="#supply"><em>Calanus</em> supply</a>
+    <a href="#hypotheses">Hypotheses</a>
+    <a href="#variables">Explanatory variables</a>
+    <a href="#survey">Trawl survey</a>
+    <a href="#availability">Data availability</a>
+    <a href="#analysis">Analysis</a>
+    <a href="#results">Model comparison</a>
+    <a href="#temperature">Winter temperature</a>
+    <a href="#interpretation">Interpretation</a>
+    <a href="#team">Project team</a>
+    <a href="#more">Code and documents</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<!-- ============================================================ -->
+<section id="bank">
+  <h2>A forage hotspot in a national marine sanctuary</h2>
+  <p>Stellwagen Bank, at the mouth of Massachusetts Bay, is a hotspot of feeding activity: humpback whales, seabirds and predatory fish gather there, and so do whale watchers and fishermen. Much of that activity is fed by northern sand lance (<em>Ammodytes dubius</em>), a slender forage fish that lives on the bank's shallow sandy top. The bank lies next to the shipping lanes into Boston and has been a national marine sanctuary since 1992.</p>
+  <p><em>Calanus finmarchicus</em>, the main prey of sand lance on the bank, is a subarctic copepod at the southern edge of its range in the Gulf of Maine (GoM). The GoM is warming faster than most of the world ocean, through anthropogenic climate change and through changes in Northwest Atlantic circulation that have brought more warm slope water into it. These changes have been associated with a broad decline in <em>C. finmarchicus</em> across the region since 2010. This project asks how vulnerable the sanctuary's forage base is to these changes.</p>
+  <div class="pair-wide">
+    <figure>
+      <img src="site/img/humpbacks_stellwagen.jpg" alt="Humpback whales lunge-feeding at the surface among gulls on Stellwagen Bank">
+      <figcaption>Humpback whales and gulls feeding on Stellwagen Bank during a Gulf of Maine ecosystem survey.</figcaption>
+    </figure>
+    <figure>
+      <img src="site/img/sbnms_map.jpg" alt="Map of Stellwagen Bank National Marine Sanctuary between Cape Ann and Cape Cod">
+      <figcaption>Stellwagen Bank National Marine Sanctuary (red outline), between Cape Ann and Cape Cod.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="calanus">
+  <h2>Sand lance eat <em>Calanus</em>, and <em>Calanus</em> is carried to the bank</h2>
+  <p>Sand lance spend much of the year buried in the sand. On Stellwagen Bank they feed actively from late winter to June, and in spring <em>C. finmarchicus</em> makes up most of their diet by biomass (Suca et al. 2021). <em>Calanus</em> stores the energy of the spring bloom as lipid and is the main route by which that energy reaches fish, whales and seabirds in the Gulf of Maine.</p>
+  <p>The <em>Calanus</em> on the bank is thought to be advected in mainly from upstream areas of supply. In spring the Maine Coastal Current carries copepods south-west along the coast, where they grow and reproduce on the coastal bloom; some are carried directly over Stellwagen Bank and some into Wilkinson Basin, where they accumulate (Ji et al. 2017).</p>
+  <figure class="narrow">
+    <img src="site/img/suca2021_diet.png" alt="Sand lance feeding incidence by month and diet composition by prey taxon">
+    <figcaption>Sand lance on Stellwagen Bank: (A) the share of fish with food in the stomach, by month; (B) diet by biomass, by month. <em>Calanus finmarchicus</em> is dark blue. From Suca et al. (2021).</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ -->
+<section id="supply">
+  <h2>Tracing the <em>Calanus</em> supply: particle tracking</h2>
+  <p>The first part of the project traced that supply with particle tracking (FISCM, G. Cowles) on FVCOM, a high-resolution circulation model of the Gulf of Maine (C. Chen). Simulated <em>Calanus</em> particles were released at 15 m on each spring day, March to June, 1978–2016:</p>
+  <ul>
+    <li><strong>backward from the bank</strong> (40 m or shallower, inside the sanctuary), to find where the water arriving on the bank came from, counted by EcoMon survey stratum; and</li>
+    <li><strong>forward from the plankton time-series stations</strong> (Massachusetts Water Resources Authority station F22, Wilkinson Basin, Coastal Maine), to see how much of what they sample reaches the bank.</li>
+  </ul>
+  <figure>
+    <img src="site/img/fvcom_mesh_sbnms.png" alt="FVCOM mesh around Massachusetts Bay with the sanctuary and the 40 m release zone">
+    <figcaption>FVCOM mesh around Massachusetts Bay. Green: the sanctuary. Red: the release zone on the bank, 40 m or shallower.</figcaption>
+  </figure>
+  <figure>
+    <img src="site/img/backward_tracking_2005.gif" loading="lazy" alt="Animation of particles tracked backward from Stellwagen Bank over the EcoMon strata, spring 2005">
+    <figcaption>Particles tracked backward from Stellwagen Bank in spring 2005, one frame per release day, shown 5–30 days before they arrived: where the water arriving on the bank came from. Numbers are the EcoMon strata used to bin particle positions; symbols are the time-series stations. From Thompson et al. (2025).</figcaption>
+  </figure>
+  <p>Most of the water reaching the bank in spring comes down the coast through stratum 36, with a smaller share from the coast of Maine (stratum 40) and little from Wilkinson Basin (stratum 37). Connectivity varies widely from year to year, and over the record the stratum 40 share rose while the stratum 37 share fell (Thompson et al. 2025). Buoy records from 2000–2019 show a weakening Maine Coastal Current with more south-westerly winds (Burkholder et al. 2024), so the delivery of <em>Calanus</em> to the bank is itself exposed to climate change.</p>
+  <figure>
+    <img src="site/img/connectivity_by_year.png" alt="Share of particles arriving on Stellwagen Bank from each stratum, by year, 1978-2016">
+    <figcaption>Where the particles arriving on Stellwagen Bank came from, by year: the share of particles released on the bank that were in each stratum 30 days earlier (15 m). From Thompson et al. (2025).</figcaption>
+  </figure>
+  <div class="link-box">Connectivity analysis: Thompson et al. (2025), <a href="https://doi.org/10.3389/fmars.2025.1527073"><em>Frontiers in Marine Science</em> 12, 1527073</a>. The plankton time series upstream of the bank, updated each season: <a href="https://sea-scope.github.io/gom-plankton-data-products/sentinel/index.html">Western Gulf of Maine sentinel zooplankton indicators</a>.</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="hypotheses">
+  <h2>From supply to sand lance: the hypotheses</h2>
+  <p>The second part of the project asks whether these indicators predict sand lance on the bank. Across the northeast US shelf, Suca et al. (2021) found that sand lance abundance tracked Gulf of Maine <em>C. finmarchicus</em> 3–4 years earlier, when the parents of the fish in the survey were feeding, and winter temperature. We test whether the same holds at the scale of one bank, and add delivery measured by the particle tracking.</p>
+  <div class="hyp">
+    <div><strong>A. Prey for the parents</strong>More large copepods 3–4 years before the survey, more sand lance: well-fed parents produce more young.</div>
+    <div><strong>E. Delivery</strong>More water and copepods carried onto the bank from upstream 3–4 years before the survey, more sand lance.</div>
+    <div><strong>F. Winter cost</strong>A warmer winter just before the survey, fewer sand lance: buried fish that cannot feed burn their reserves faster in warm water.</div>
+    <div><strong>G. Burial</strong>Warmer bottom water at the tow, fewer caught, because the fish stay in the sand. This acts on what the trawl catches, not on how many fish there are.</div>
+  </div>
+  <p><strong>Why 3–4 years.</strong> The spring survey catches age-2 and age-3 sand lance together, and there are no age data. Lag 3 is the year the parents of the age-2 fish fed before spawning; lag 4 the year the parents of the age-3 fish fed. Every model is fitted at lag 3 and again at lag 4. Winter temperature is the winter just before the survey, and bottom temperature belongs to the tow.</p>
+  <p><strong>Not tested.</strong> Predation by herring and mackerel: the only series is their catch in the same trawl survey, whose herring catchability changed in the mid-1980s and again in 2009. Chlorophyll: production reaches sand lance only through the copepods, which are measured directly. The fall survey: described, not modeled (see <a href="#survey">the trawl survey</a>).</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="variables">
+  <h2>Explanatory variables</h2>
+  <p>Seventeen indicators, each one value per year except bottom temperature (one value per tow). The labels are those in the figures below.</p>
+  <table>
+    <tr><th>Hypothesis</th><th>Indicator</th><th>What it is</th><th>Years</th></tr>
+    <tr><td>F</td><td>Winter SST<br><code>sst_wint_SBNMS</code></td><td>Mean daily satellite sea surface temperature (NOAA OISST) over the sanctuary, December before the survey to March of the survey year.</td><td>1983–2025</td></tr>
+    <tr><td>G</td><td>Bottom temperature<br><code>bottemp_spr</code></td><td>Bottom temperature recorded at the tow (36 of the 44 bank tows).</td><td>1968–2024</td></tr>
+    <tr><td>A</td><td>CPR <em>Calanus</em><br><code>cpr_cfin_WGoM</code></td><td>Continuous Plankton Recorder <em>C. finmarchicus</em> (stages CV–CVI) in strata 35 and 36, an annual index that accounts for season and day or night sampling. The route stopped crossing these strata after 2013.</td><td>1961–2013</td></tr>
+    <tr><td>A</td><td>MWRA F22<br><code>mwra_F22</code></td><td>Large copepods (<em>Calanus</em>, <em>Centropages</em>, <em>Pseudocalanus</em>) at Massachusetts Water Resources Authority (MWRA) station F22 in Massachusetts Bay, as each year's departure from the seasonal curve.</td><td>2000–2024</td></tr>
+    <tr><td>A</td><td>DFO biomass<br><code>bio_EM36</code>, <code>bio_EM40</code></td><td>Fisheries and Oceans Canada modeled <em>C. finmarchicus</em> biomass, 0–80 m, February–May mean, in stratum 36, which contains the bank, and stratum 40, upstream along the coast of Maine.</td><td>1999–2024</td></tr>
+    <tr><td>A</td><td><em>Calanus</em> Index<br><code>ci_WBTS</code>, <code>ci_CMTS</code></td><td>Spring <em>Calanus</em> Index anomaly at the Wilkinson Basin and Coastal Maine time series.</td><td>2004–, 2008–</td></tr>
+    <tr><td>E</td><td>Connectivity<br><code>conn_S36</code>, <code>conn_S40</code>, <code>conn_F22</code>, <code>conn_WBTS</code>, <code>conn_CMTS</code></td><td>The share of spring particles that link each source (strata 36 and 40; stations F22, Wilkinson Basin and Coastal Maine) to the sanctuary, mean over March–June release days.</td><td>1978–2016</td></tr>
+    <tr><td>E</td><td>Accumulation<br><code>accum_S36</code>, <code>accum_S40</code>, <code>accum_WBTS</code>, <code>accum_CMTS</code></td><td><em>Calanus</em> at the source × connectivity: the prey delivered to the bank.</td><td>1999–2016 (strata), 2004– and 2008–2016 (stations)</td></tr>
+  </table>
+  <p>The model comparison also includes <strong>vessel era</strong> (before 2009 / from 2009), for the change of survey vessel and net described below.</p>
+  <div class="link-box">The indicators for every region and year: <a href="https://sea-scope.github.io/gom-plankton-data-products/satellite/cpo.html">satellite SST and chlorophyll</a>, <a href="https://sea-scope.github.io/gom-plankton-data-products/spm_biomass/cpo.html"><em>Calanus</em> biomass</a>, <a href="https://sea-scope.github.io/gom-plankton-data-products/sentinel/index.html">sentinel <em>Calanus</em> Index</a>.</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="survey">
+  <h2>Sand lance data: the NOAA bottom trawl survey</h2>
+  <p>The NOAA Northeast Fisheries Science Center has run a bottom trawl survey in spring and fall since 1963. Stations are placed at random within depth strata, so tows fall inside the sanctuary each year by chance; two survey strata cover the bank, with 985 valid tows from 1963 to 2025. Sand lance live on the bank's shallow sandy top, so a tow counts only if it starts or ends within 2 km of the 40 m depth contour: <strong>44 spring tows in 31 years, 19 with sand lance.</strong></p>
+  <figure>
+    <img src="site/img/bank_map.png" alt="Map of trawl tows on Stellwagen Bank, spring and fall, with sand lance catch">
+    <figcaption>Valid tows in the two survey strata around the sanctuary, 1963–2025. Bank tows (shaded zone) are drawn as circles, filled and sized by sand lance catch; crosses are other tows. Dark green: the sanctuary. Dashed: the 40 m contour of the bank.</figcaption>
+  </figure>
+  <figure>
+    <img src="site/img/spring_bank_catches.png" alt="Sand lance per spring bank tow by year, colored by survey vessel">
+    <figcaption>Sand lance in each spring bank tow, 1968–2025, on a log scale with zeros on the bottom line. Blue: the <em>Albatross IV</em>, to 2008. Amber: the <em>Henry B. Bigelow</em>, from 2009.</figcaption>
+  </figure>
+
+  <h3>Data challenges</h3>
+  <div class="pair-wide">
+    <ul>
+      <li><strong>The survey was not designed for sand lance.</strong> It primarily targets groundfish. Sand lance bury in the sediment and can stay below the net or slip through the mesh. Whether they are in the sand when the trawl passes may depend on temperature, time of day and the trawl itself, so a catch or a miss partly reflects behavior, not only abundance.</li>
+      <li><strong>Few tows on the bank.</strong> The random design puts about one spring tow a year on the bank: 23 of the 31 years with a bank tow have only one, and 27 years between 1968 and 2025 have none.</li>
+      <li><strong>Boom or bust.</strong> 25 of the 44 tows caught no sand lance. Positive catches range from 1 to 30,052 fish, and three tows hold 84% of all sand lance caught on the bank in spring.</li>
+    </ul>
+    <figure>
+      <img src="site/img/trawl_illustration.jpg" alt="Illustration of a bottom trawl passing over buried sand lance">
+      <figcaption>A bottom trawl passes over sand lance buried in the sediment, while others slip through the mesh (AI-generated illustration).</figcaption>
+    </figure>
+  </div>
+  <ul>
+    <li><strong>The 2009 vessel change.</strong> In 2009 the survey moved from the <em>Albatross IV</em> to the <em>Henry B. Bigelow</em>, with a new net and towing protocol. The median positive catch fell from 551 fish to 12, and 4 of 13 tows since 2009 caught sand lance, against 15 of 31 before. The published calibration factors scale catch numbers; they do not apply to whether any fish are caught.</li>
+    <li><strong>No ages.</strong> The survey catches age-2 and age-3 fish together, so the lag 3 and lag 4 hypotheses cannot be separated.</li>
+    <li><strong>Season and place.</strong> Spring and fall catches differ, and sanctuary scientists advise that the northern and southern parts of the bank may hold different groups of fish; the tows are too few to model either apart. Only spring is modeled: none of the 8 fall bank tows since 2009 caught sand lance, so the vessel change cannot be estimated for fall.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="availability">
+  <h2>Data availability</h2>
+  <p>The sand lance record is long, but most prey records are short. Pushed back 3–4 years to the parents' feeding, the indicators fall into two groups:</p>
+  <ul>
+    <li><strong>Long records:</strong> winter SST, bottom temperature, the CPR and connectivity reach back before 1990 and to 13–16 tows with sand lance.</li>
+    <li><strong>Short records:</strong> DFO biomass, MWRA F22, the two time-series stations and every accumulation term start in 1999–2008. They reach 7 or fewer tows with sand lance, at most 3 of them before the 2009 vessel change.</li>
+  </ul>
+  <figure>
+    <img src="site/img/availability_native.png" alt="Years covered by each explanatory dataset">
+    <figcaption>Years covered by each explanatory dataset, before the lag. Dashed line: the 2009 vessel change. After the lag, with the survey years marked: <a href="site/img/availability_lagged.png">lagged coverage</a>.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Indicator (lag 3)</th><th class="num">Years</th><th class="num">Bank tows</th><th class="num">With sand lance</th><th class="num">Of which before 2009</th></tr>
+    <tr><td>Bottom temperature (at the tow)</td><td class="num">29</td><td class="num">36</td><td class="num">16</td><td class="num">13</td></tr>
+    <tr><td>CPR <em>C. finmarchicus</em></td><td class="num">27</td><td class="num">40</td><td class="num">16</td><td class="num">14</td></tr>
+    <tr><td>Winter SST</td><td class="num">22</td><td class="num">34</td><td class="num">15</td><td class="num">11</td></tr>
+    <tr><td>Each connectivity term</td><td class="num">21</td><td class="num">33</td><td class="num">15</td><td class="num">13</td></tr>
+    <tr><td>DFO biomass, strata 36 or 40</td><td class="num">14</td><td class="num">22</td><td class="num">7</td><td class="num">3</td></tr>
+    <tr><td>MWRA F22</td><td class="num">13</td><td class="num">20</td><td class="num">7</td><td class="num">3</td></tr>
+    <tr><td>Wilkinson Basin <em>Calanus</em> Index</td><td class="num">10</td><td class="num">15</td><td class="num">6</td><td class="num">2</td></tr>
+    <tr><td>Coastal Maine <em>Calanus</em> Index</td><td class="num">7</td><td class="num">10</td><td class="num">3</td><td class="num">0</td></tr>
+    <tr><td>Accumulation, strata 36 or 40</td><td class="num">11</td><td class="num">19</td><td class="num">5</td><td class="num">3</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<section id="analysis">
+  <h2>Analysis</h2>
+  <p><strong>Response:</strong> whether each spring bank tow caught sand lance (present or absent), 44 tows.</p>
+  <p><strong>Model:</strong> a binomial mixed model (logistic regression) of presence, with a year random effect because tows in the same year share that year's indicator values. Indicators are standardized, so effects are odds ratios per standard deviation, and enter as straight lines: 13–19 tows with sand lance cannot support curves. Models are ranked by AICc and compared only on the same tows.</p>
+
+  <h3>Presence, not abundance</h3>
+  <p>A model of how many sand lance a tow catches (for example a Tweedie or negative binomial model) was not possible. Three tows hold 84% of the fish, the 2009 vessel change cut the median positive catch from 551 fish to 12 with no calibration for this species on the bank, and 19 positive tows cannot carry a model of catch size. Whether a tow catches sand lance at all is the more robust measure.</p>
+
+  <h3>Two steps</h3>
+  <ul>
+    <li><strong>Each indicator alone.</strong> All 17 indicators at lag 3 and at lag 4, each on every tow it reaches and compared with a model with no predictors. An indicator counts as useful only if it passes three rules: significant after correcting for testing 17 indicators (Holm p &lt; 0.05); it predicts left-out years better than no predictors (cross-validation, leave-one-year-out); and no single left-out year reverses its direction.</li>
+    <li><strong>Model comparison.</strong> Every combination of the indicators that reach back to the early 1980s: winter SST, the CPR, the five connectivity terms and vessel era.
+      <ul>
+        <li><strong>1983–2016</strong> (the result): 256 models on 31 tows, 13 with sand lance, in 19 years.</li>
+        <li><strong>1983–2008</strong> (a check, before the vessel change): 128 models on 21 tows, 11 with sand lance.</li>
+      </ul>
+      Each at lag 3 and lag 4: 768 models in all.</li>
+  </ul>
+  <p><strong>Attempted and set aside:</strong> a comparison over 2004–2016, when most prey records overlap. With 5 or fewer tows with sand lance in each set, the models could not be fitted reliably.</p>
+  <p><strong>Checks:</strong> simulated residuals (DHARMa), refitting with each year left out, and the correlation between the terms of each model. Full design and reasons: <a href="https://github.com/sea-scope/sbnms-sand-lance/blob/main/docs/methods.md">methods</a>.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="results">
+  <h2>Results</h2>
+  <h3>Each indicator alone</h3>
+  <figure>
+    <img src="site/img/screen_layerA_odds_ratios.png" alt="Odds ratio of sand lance presence per SD of each indicator, lag 3 and lag 4">
+    <figcaption>Odds ratio of a tow catching sand lance per standard deviation of each indicator, with 95% intervals, at lag 3 and lag 4. Below 1: higher values, fewer tows with sand lance. Color: hypothesis. No indicator passes all three rules.</figcaption>
+  </figure>
+  <p>No indicator passes all three rules. Winter SST is the strongest: odds ratio 0.37 per SD (95% 0.15–0.89), p = 0.014, and it predicts left-out years better than no predictors, but after the correction for 17 indicators p = 0.21–0.23. The only indicator that survives the correction, accumulation from stratum 40 at lag 4, fails the checks because it predicts left-out years far worse than no predictors.</p>
+
+  <h3>Model comparison, 1983–2016</h3>
+  <p>Each model is ranked by AICc: lower is better. Models in the gray band, within 2 AICc of the best, are as well supported as the best.</p>
+  <figure>
+    <img src="site/img/layerB_model_comparison_P1_lag3.png" alt="AICc model comparison, 1983-2016, lag 3">
+    <figcaption>1983–2016, prey and connectivity at lag 3. ΔAICc from the best model. Blue: models containing winter SST. Shown: the models within 2 AICc, each term alone, and the model with no predictors (vertical line).</figcaption>
+  </figure>
+  <figure>
+    <img src="site/img/layerB_model_comparison_P1_lag4.png" alt="AICc model comparison, 1983-2016, lag 4">
+    <figcaption>1983–2016, prey and connectivity at lag 4.</figcaption>
+  </figure>
+  <div class="key">
+    <ul>
+      <li><strong>Winter SST alone is the best model at both lags:</strong> odds ratio 0.34 per SD (95% 0.12–0.92). The model with no predictors is 3.6 AICc behind.</li>
+      <li><strong>Lag 3:</strong> stratum 36 connectivity with vessel era (0.2 behind) and winter SST with F22 connectivity (0.3 behind) are as well supported. Every connectivity term near the top runs the wrong way for the delivery hypothesis: more water from upstream, fewer tows with sand lance (odds ratios 0.34–0.67).</li>
+      <li><strong>Lag 4:</strong> only models containing winter SST are within 2 AICc.</li>
+      <li><strong>Not supported:</strong> the CPR on its own and most connectivity terms on their own do worse than no predictors.</li>
+    </ul>
+  </div>
+
+  <h3>Check: 1983–2008, before the vessel change</h3>
+  <figure>
+    <img src="site/img/layerB_model_comparison_P2_lag3.png" alt="AICc model comparison, 1983-2008, lag 3">
+    <figcaption>1983–2008, before the vessel change, prey and connectivity at lag 3.</figcaption>
+  </figure>
+  <figure>
+    <img src="site/img/layerB_model_comparison_P2_lag4.png" alt="AICc model comparison, 1983-2008, lag 4">
+    <figcaption>1983–2008, prey and connectivity at lag 4.</figcaption>
+  </figure>
+  <p>On the <em>Albatross IV</em> tows alone, no model beats the model with no predictors by 2 AICc. At lag 3 the best is F22 connectivity alone, negative again, with no predictors 1.3 behind; at lag 4 no predictors is best. Winter SST keeps its direction but on its own does worse than no predictors at both lags.</p>
+  <p>Every model within 2 AICc passes the residual checks, and no left-out year reverses a term. The year random effect is estimated at zero in most fits, because most years have one tow.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="temperature">
+  <h2>Winter temperature is a poor predictor of presence</h2>
+  <p>After a warm winter, a spring tow on the bank is less likely to catch any sand lance: roughly 2 in 5 after an average winter, 1 in 5 after one 0.9 °C warmer. This is the direction the winter-cost hypothesis predicts, and it matches Suca et al. (2021) at the shelf scale. However, the result does not show how many sand lance there are. Only presence and absence could be modeled, so it says nothing about the size of catches or of the population. Fewer tows with sand lance after warm winters is consistent with fewer fish, with fish staying buried, or both, and the trawl cannot tell these apart.</p>
+  <p>Regardless, the statistical support is not strong. Winter SST does not survive the correction for testing 17 indicators, and before 2009 it does no better than no predictors. Much of its support comes from the tows since 2009: winters before those tows averaged 6.3 °C against 5.4 °C before the earlier ones, and only 2 of those 10 tows caught sand lance. Those are also the years of the new ship and net. With 10 tows from 2009 to 2016, warmer winters cannot be separated from the vessel change or from everything else that changed then.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="interpretation">
+  <h2>Interpretation</h2>
+  <h3>How we read this</h3>
+  <ul>
+    <li><strong>The prey and delivery nulls are limits of detection, not evidence against the hypotheses.</strong> With one tow in most years, 19 tows with sand lance and prey records that mostly start after 1999, an effect would have to be large to be seen. The CPR, the one long prey record, stops crossing the bank's region after 2013.</li>
+    <li><strong>The trawl is a poor sampler of sand lance.</strong> A catch or a miss partly reflects whether the fish were buried when the net passed.</li>
+  </ul>
+  <h3>Overcoming the data gaps</h3>
+  <p>An objective of the project was to connect <em>Calanus</em> to sand lance on Stellwagen Bank as a forecast of the sanctuary's forage. The available data do not support that analysis, and so cannot support a forecast built on it. The main gaps are in the sand lance record; the prey and transport records add to them.</p>
+  <ul>
+    <li><strong>Sand lance: the main limit.</strong> The trawl survey gives few, poor observations of a slender fish that buries in the sand and can slip through the net. Most tows catch none or hit a school, the random design can miss the bank entirely in a given year, and there are no ages. The 2009 change of vessel, net and towing protocol altered the record in ways the survey cannot account for. Sampling designed for sand lance, such as sediment grabs taken several times a year across the bank, would give far more information per year, but testing what drives year-to-year change also needs many years of data.</li>
+    <li><strong>Prey: long, unbroken records.</strong> The Continuous Plankton Recorder stands out for its length, back to 1961 near the bank, but a gap in 1975–1977 and a route change after 2013 cut the years it can test. The other prey records start in 1999–2008 and meet mostly the survey years after the vessel change. Keeping these series running, and restoring a recorder route across the western Gulf of Maine, would make them useful for questions like this one.</li>
+    <li><strong>Transport: circulation model versions.</strong> The GoM3 hindcast used for the particle tracking ends in 2016, so every transport term stops there. Later years come from GoM4 (2016–2022) and a newer version, which differ in grid and forcing and cannot simply be joined. One hindcast run consistently over the whole survey record would extend the transport terms past 2016.</li>
+  </ul>
+  <h3>Forecasts or sentinel indicators</h3>
+  <p>The project anticipated that data would limit a statistical forecast at the scale of one bank, and an objective of the project is to identify those gaps. The mechanisms linking <em>Calanus</em> supply to sand lance are grounded in earlier work (Suca et al. 2021; Thompson et al. 2025). What the sanctuary can use now are the indicators themselves: the <em>Calanus</em> supply upstream of the bank, reported as the time series are sampled, through the <a href="https://sea-scope.github.io/gom-plankton-data-products/sentinel/index.html">sentinel zooplankton indicators</a>.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="team">
+  <h2>Project team</h2>
+  <ul>
+    <li><strong>NERACOOS:</strong> Cameron Thompson (lead), Jacob Kritzer, Jackie Motyka.</li>
+    <li><strong>Woods Hole Oceanographic Institution:</strong> Joel Llopiz, Mei Sato, Rubao Ji, Isabel Honda.</li>
+    <li><strong>Stellwagen Bank National Marine Sanctuary:</strong> Tammy Silva and David Wiley.</li>
+    <li><strong>University of Maine:</strong> Jeffrey Runge.</li>
+  </ul>
+  <h3>Acknowledgements</h3>
+  <p>We thank the Massachusetts Water Resources Authority (MWRA) for providing the zooplankton data from station F22 in Massachusetts Bay and station F29 in Cape Cod Bay (sampled by the Center for Coastal Studies).</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="more">
+  <h2>Code and documents</h2>
+  <p>The analysis code, inputs and figures are in the repository <a href="https://github.com/sea-scope/sbnms-sand-lance">sea-scope/sbnms-sand-lance</a>.</p>
+  <ul>
+    <li><a href="https://github.com/sea-scope/sbnms-sand-lance/blob/main/docs/findings.md">Findings</a>: a plain-language reading of the results.</li>
+    <li><a href="https://github.com/sea-scope/sbnms-sand-lance/blob/main/docs/methods.md">Methods</a>: data, indicators, models and the reason for each choice.</li>
+    <li><a href="https://github.com/sea-scope/sbnms-sand-lance/blob/main/docs/results.md">Results</a>: every statistical result, step by step.</li>
+    <li><a href="https://github.com/sea-scope/sbnms-sand-lance/tree/main/plots">All figures</a> from the analysis pipeline.</li>
+  </ul>
+  <p>Related: <a href="https://github.com/sea-scope/gom-particle-tracking">particle tracking</a>, <a href="https://github.com/sea-scope/gom-plankton-data-products">plankton data products</a>, and the companion study of <a href="https://sea-scope.github.io/gmb-narw-foraging/">right whale foraging habitat in Grand Manan Basin</a>.</p>
+  <h3>References</h3>
+  <ul>
+    <li>Burkholder, et al. (2024). Decadal-scale variability in the surface flow of the Gulf of Maine Coastal Current: the impact of changing climate conditions on coastal circulation. <em>Journal of Geophysical Research: Oceans</em> 129, e2023JC020512.</li>
+    <li>Ji, R., et al. (2017). Coastal amplification of supply and transport (CAST): a new hypothesis about the persistence of <em>Calanus finmarchicus</em> in the Gulf of Maine. <em>ICES Journal of Marine Science</em> 74, 1865–1874.</li>
+    <li>Suca, J. J., Wiley, D. N., Silva, T. L., et al. (2021). Sensitivity of sand lance to shifting prey and hydrography indicates forthcoming change to the northeast US shelf forage fish complex. <em>ICES Journal of Marine Science</em> 78, 1023–1037.</li>
+    <li>Thompson, C. R. S., Honda, I. A., Kritzer, J. P., Motyka, J., Runge, J. A., and Ji, R. (2025). Modeling the advective supply of <em>Calanus finmarchicus</em> to Stellwagen Bank as an indicator of sand lance foraging habitat, and the climate vulnerability of a National Marine Sanctuary. <em>Frontiers in Marine Science</em> 12, 1527073.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Data.</strong> NOAA Northeast Fisheries Science Center bottom trawl survey (public; InPort items 22560 and 22561), tables extracted by M. Ferguson (WHOI). Zooplankton at station F22 provided by the Massachusetts Water Resources Authority (MWRA); the sample-level data are not shared here. Continuous Plankton Recorder samples from the Gulf of Maine Research Institute, through NERACOOS ERDDAP. <em>Calanus</em> biomass from Fisheries and Oceans Canada. Sea surface temperature from NOAA OISST. Circulation model: FVCOM (C. Chen), with the FISCM particle-tracking module (G. Cowles).</p>
+    <p><strong>Funding.</strong> NOAA Climate Program Office, award NA22OAR4310557.</p>
+    <p><strong>Images.</strong> Humpback whale and <em>Calanus</em> photos: C. Thompson. Sanctuary map: <a href="https://sanctuaries.noaa.gov/about/maps.html">NOAA Office of National Marine Sanctuaries</a>. Sand lance illustration: Tracey Saxby, Integration and Application Network (<a href="https://ian.umces.edu/media-library/ammodytes-dubius-northern-sand-lance/">ian.umces.edu/media-library</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Trawl illustration: AI-generated. Diet figure: Suca et al. (2021). Particle tracking figures: Thompson et al. (2025).</p>
+    <p><a href="https://sea-scope.github.io">sea-scope</a> · Cameron Thompson, <a href="https://neracoos.org">NERACOOS</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

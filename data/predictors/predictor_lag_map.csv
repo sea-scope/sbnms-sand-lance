@@ -1,0 +1,18 @@
+variable,family,hypothesis,grain,lag_lo,lag_hi
+sst_wint_SBNMS,local thermal,F,year,0,0
+bottemp_spr,local thermal,G,tow,0,0
+bio_EM36,upstream prey,A,year,3,4
+bio_EM40,upstream prey,A,year,3,4
+ci_WBTS,upstream prey,A,year,3,4
+ci_CMTS,upstream prey,A,year,3,4
+cpr_cfin_WGoM,local prey,A,year,3,4
+mwra_F22,station prey,A,year,3,4
+conn_S36,connectivity,E,year,3,4
+conn_S40,connectivity,E,year,3,4
+conn_F22,connectivity,E,year,3,4
+conn_WBTS,connectivity,E,year,3,4
+conn_CMTS,connectivity,E,year,3,4
+accum_S36,supply (prey x conn),E,year,3,4
+accum_S40,supply (prey x conn),E,year,3,4
+accum_WBTS,supply (prey x conn),E,year,3,4
+accum_CMTS,supply (prey x conn),E,year,3,4
