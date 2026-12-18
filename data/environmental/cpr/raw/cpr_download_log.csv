@@ -1,4 +1,0 @@
-"file","source","fetched_at","n_rows"
-"cpr_samples_box.csv","https://data.neracoos.org/erddap/tabledap/gom_cpr_zooplankton_full.csv?time,cruise,transect_number,latitude,longitude&longitude%3E=-71&longitude%3C=-69.6&latitude%3E=41.7&latitude%3C=43.5&distinct()","2026-12-17 14:46:38 EST",1029
-"cpr_cfin_box.csv","https://data.neracoos.org/erddap/tabledap/gom_cpr_zooplankton_full.csv?time,cruise,transect_number,latitude,longitude,taxon_stage,abundance&taxon=%22Calanus%20finmarchicus%22&longitude%3E=-71&longitude%3C=-69.6&latitude%3E=41.7&latitude%3C=43.5","2026-12-17 14:46:41 EST",9261
-"EMstrata_v4_coords.csv","/Users/cameron_thompson/code/gom-plankton-data-products/geography/EMstrata_v4_coords.csv","2026-12-17 14:46:45 EST",30545

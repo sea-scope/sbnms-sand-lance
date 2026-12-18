@@ -1,18 +1,25 @@
 ## run_sandlance.R
 ##
 ## Runs the sand lance pipeline for Stellwagen Bank, start to finish. Open
-## sbnms-sand-lance.Rproj first so paths resolve from the repo root, and set
-## SEASCOPE_DATA in ~/.Renviron (settings.R): the MWRA workbooks live outside
-## the repo.
+## sbnms-sand-lance.Rproj first so paths resolve from the repo root.
+##
+## It runs from the committed copies in inputs/ (inputs/MANIFEST.md says what
+## each is and where it comes from; inputs/inputs_log.csv gives each copy's
+## version), so a fresh clone needs no other repo, no data folder and no
+## internet, and reproduces the committed results.
+##
+## Optional: with SEASCOPE_DATA set (settings.R), step 03 rebuilds the MWRA
+## index from the MWRA workbooks, which are not public; without it, step 03
+## refits the F22 index from the committed sampling events.
+##
+## Updating the inputs is a separate, deliberate step: R/00_refresh_inputs.R
+## checks the source repos and ERDDAP, reports what changed, and replaces the
+## copies only when asked. Then rerun this script from the top.
 ##
 ## Each step reads the files written by the steps before it, so any step can
 ## also be opened and run on its own. Steps 03 and 04 are small pipelines of
 ## their own (ingest, prepare, fit, plot), each with a run script and a config
 ## file in its folder.
-##
-## Step 04, part 1, downloads the CPR samples from the NERACOOS ERDDAP server
-## on every run, so it needs internet access and the data-products repo next to
-## this one (or SEASCOPE_DATA_PRODUCTS_REPO set; settings.R).
 ##
 ## Step 07 (layer A) fits about 2,000 small models; step 08 (layer B) about
 ## 770 plus its drop-one-year refits: a few minutes each.

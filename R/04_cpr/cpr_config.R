@@ -9,14 +9,20 @@
 ## builds its Western Scotian Shelf (WSS) CPR index
 ## (gom-plankton-data-products cpr/R/cpr_03_annual_index.R).
 
-## Directories
-CPR_RAW_DIR      <- "data/environmental/cpr/raw"
+## Directories. The two ERDDAP downloads are committed copies in inputs/cpr/,
+## and the EcoMon strata a committed copy in inputs/data_products/, so the CPR
+## step runs with no internet and no other repo. R/00_refresh_inputs.R
+## downloads them again (using the ERDDAP_* and DOWNLOAD_* settings below) and
+## replaces the copies when asked.
+CPR_INPUT_DIR    <- "inputs/cpr"
+CPR_STRATA_FILE  <- "inputs/data_products/EMstrata_v4_coords.csv"
 CPR_PREPARED_DIR <- "data/environmental/cpr/prepared"
 CPR_PLOT_DIR     <- "plots/cpr"
 
 ## Source: the full Gulf of Maine CPR record on the NERACOOS ERDDAP server,
 ## published by GMRI. Long format, one row per sample x taxon x stage, abundance
-## per 100 m3, July 1961 - November 2024. Public. Step 1 downloads it.
+## per 100 m3, July 1961 - November 2024. Public. R/00_refresh_inputs.R
+## downloads it into inputs/cpr/.
 ERDDAP_BASE    <- "https://data.neracoos.org/erddap/tabledap/"
 ERDDAP_DATASET <- "gom_cpr_zooplankton_full"
 

@@ -22,7 +22,8 @@ cfin_ctd*.xlsx
 # inputs/nefsc_survey/
 *Fall_Spring_survey_data*.xlsx
 
-# Rebuilt on the first run (bathymetry download)
+# Old local download cache. The pipeline no longer uses it: the bathymetry is
+# a committed copy in inputs/bathymetry/.
 /cache/
 
 # Old versions, working notes and superseded scripts, kept locally

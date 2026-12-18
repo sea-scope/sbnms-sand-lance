@@ -7,7 +7,8 @@
 ##                                seasonal cycle
 ##   CPR_WGoM_annual_index.png    the annual index with 95% CI
 ##
-## Reads the step 1-3 outputs in data/environmental/cpr/.
+## Reads the step 2-3 outputs in data/environmental/cpr/prepared/ and the
+## EcoMon strata in inputs/data_products/.
 
 source("R/04_cpr/cpr_config.R")
 library(dplyr)
@@ -29,7 +30,7 @@ theme_cpr <- theme_minimal(base_size = 11) +
 samples <- read.csv(file.path(CPR_PREPARED_DIR, "CPR_WGoM_samples.csv"), stringsAsFactors = FALSE)
 curve   <- read.csv(file.path(CPR_PREPARED_DIR, "CPR_WGoM_seasonal_curve.csv"))
 index   <- read.csv(file.path(CPR_PREPARED_DIR, "CPR_WGoM_index_annual.csv"))
-strata_coords <- read.csv(file.path(CPR_RAW_DIR, "EMstrata_v4_coords.csv"))
+strata_coords <- read.csv(CPR_STRATA_FILE)
 sbnms_xy <- read.csv("inputs/data_products/SBNMS.csv", header = FALSE, col.names = c("lon", "lat"))
 
 area_label <- paste0("strata ", paste(CPR_STRATA, collapse = " + "), ", sanctuary counted as 36")

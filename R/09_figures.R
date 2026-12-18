@@ -11,13 +11,15 @@
 ## Fits nothing.
 ##
 ## RUN ORDER: after R/02_load_svcat.R (reads its tow table) and R/01_load_svsta.R
-## (the 2 km buffer ring). The bathymetry is downloaded once from NOAA
-## CoastWatch ERDDAP (ETOPO, 1 arc-minute) and kept in cache/.
+## (the 2 km buffer ring). The bathymetry is a committed copy of NOAA ETOPO
+## (1 arc-minute) from CoastWatch ERDDAP, in inputs/bathymetry/
+## (R/00_refresh_inputs.R downloads it again when asked).
 ##
 ## INPUTS
 ##   data/sand_lance/prepared/svsta_tows_with_catch.csv   (R/02_load_svcat.R)
 ##   data/sand_lance/prepared/bank_40m_buffer_2km.csv     (R/01_load_svsta.R)
 ##   inputs/data_products/SBNMS.csv, SBNMS_40m_latlon.csv (sanctuary, 40 m bank)
+##   inputs/bathymetry/etopo1_sbnms_71.2W_69.6W_41.7N_43.1N.csv (ETOPO)
 ##
 ## OUTPUTS
 ##   plots/figures/bank_map.png
@@ -105,15 +107,11 @@ tows_map[, label := factor(label, levels = bank_counts[order(season, decreasing 
 map_xlim <- c(-70.85, -69.95)
 map_ylim <- c( 41.95,  42.85)
 
-## Bathymetry: ETOPO (1 arc-minute) from NOAA CoastWatch ERDDAP, downloaded
-## once for a box a little larger than the map and kept in cache/.
-bathy_file <- "cache/etopo1_sbnms_71.2W_69.6W_41.7N_43.1N.csv"
+## Bathymetry: ETOPO (1 arc-minute) from NOAA CoastWatch ERDDAP, for a box a
+## little larger than the map. A committed copy, so no download here.
+bathy_file <- "inputs/bathymetry/etopo1_sbnms_71.2W_69.6W_41.7N_43.1N.csv"
 if (!file.exists(bathy_file)) {
-  if (!dir.exists("cache")) dir.create("cache", recursive = TRUE)
-  erddap_url <- paste0(
-    "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.csv?",
-    "altitude%5B(41.7):1:(43.1)%5D%5B(-71.2):1:(-69.6)%5D")
-  download.file(erddap_url, bathy_file, mode = "wb")
+  stop("missing input: ", bathy_file, " (committed with the repo; R/00_refresh_inputs.R rebuilds it)")
 }
 ## ERDDAP csv: a header row, a units row (skipped), then lat, lon, altitude
 ## (m, negative below sea level).

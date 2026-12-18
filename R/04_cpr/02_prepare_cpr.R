@@ -6,9 +6,8 @@
 ## A `use` flag marks the samples the index is fitted on (inside the area, not
 ## twilight). Every sample stays in the file so the flags can be checked.
 ##
-## Reads  data/environmental/cpr/raw/cpr_samples_box.csv, cpr_cfin_box.csv,
-##          EMstrata_v4_coords.csv
-##        inputs/data_products/SBNMS.csv
+## Reads  inputs/cpr/cpr_samples_box.csv, cpr_cfin_box.csv
+##        inputs/data_products/EMstrata_v4_coords.csv, SBNMS.csv
 ## Writes data/environmental/cpr/prepared/CPR_WGoM_samples.csv
 
 source("R/04_cpr/cpr_config.R")
@@ -27,12 +26,12 @@ cat("\n===== CPR prepare =====\n")
 ## "1961-07-16T05:00:00Z". A sample is identified by its time and position
 ## (sample_id below); cruise and transect are kept for reading.
 
-samples_names <- names(read.csv(file.path(CPR_RAW_DIR, "cpr_samples_box.csv"), nrows = 0))
-samples_raw   <- read.csv(file.path(CPR_RAW_DIR, "cpr_samples_box.csv"), skip = 2, header = FALSE,
+samples_names <- names(read.csv(file.path(CPR_INPUT_DIR, "cpr_samples_box.csv"), nrows = 0))
+samples_raw   <- read.csv(file.path(CPR_INPUT_DIR, "cpr_samples_box.csv"), skip = 2, header = FALSE,
                           col.names = samples_names, stringsAsFactors = FALSE)
 
-cfin_names <- names(read.csv(file.path(CPR_RAW_DIR, "cpr_cfin_box.csv"), nrows = 0))
-cfin_raw   <- read.csv(file.path(CPR_RAW_DIR, "cpr_cfin_box.csv"), skip = 2, header = FALSE,
+cfin_names <- names(read.csv(file.path(CPR_INPUT_DIR, "cpr_cfin_box.csv"), nrows = 0))
+cfin_raw   <- read.csv(file.path(CPR_INPUT_DIR, "cpr_cfin_box.csv"), skip = 2, header = FALSE,
                        col.names = cfin_names, stringsAsFactors = FALSE)
 
 samples_raw$sample_id <- paste(samples_raw$time, samples_raw$latitude, samples_raw$longitude)
@@ -99,7 +98,7 @@ cat("rows before join:", nrow(samples_raw), "| after:", nrow(samples_cv), "\n")
 ## stratum line runs. Rings are closed if the file does not repeat the first
 ## vertex.
 
-strata_coords <- read.csv(file.path(CPR_RAW_DIR, "EMstrata_v4_coords.csv"))
+strata_coords <- read.csv(CPR_STRATA_FILE)
 
 s35_xy <- strata_coords %>% filter(stratum_id == 35) %>% select(lon, lat)
 if (any(s35_xy[1, ] != s35_xy[nrow(s35_xy), ])) s35_xy <- rbind(s35_xy, s35_xy[1, ])

@@ -25,10 +25,10 @@ The plain-language reading is in [`docs/findings.md`](docs/findings.md).
 
 | Path | Contents |
 |---|---|
-| `run_sandlance.R` | runs the pipeline, steps 01–09 |
-| `settings.R` | the path to the MWRA workbooks, which are outside the repo |
-| `R/` | the pipeline: steps `01`–`09` (`03_mwra/` and `04_cpr/` are four-script steps with their own settings) |
-| `inputs/` | the NEFSC survey tables and the public inputs copied from the data-products and particle-tracking repos; [`inputs/MANIFEST.md`](inputs/MANIFEST.md) gives the source of each |
+| `run_sandlance.R` | runs the pipeline, steps 01–09, from the committed inputs |
+| `settings.R` | optional paths: the MWRA workbooks (outside the repo) and the two source repos |
+| `R/` | the pipeline: steps `01`–`09` (`03_mwra/` and `04_cpr/` are four-script steps with their own settings), and `00_refresh_inputs.R`, run by hand to update the inputs |
+| `inputs/` | a committed copy of every input except the MWRA workbooks: the NEFSC survey tables, the files from the data-products and particle-tracking repos, and the ERDDAP downloads (CPR samples, bathymetry); [`inputs/MANIFEST.md`](inputs/MANIFEST.md) gives the source of each and [`inputs/inputs_log.csv`](inputs/inputs_log.csv) its version |
 | `data/` | prepared data written by the pipeline |
 | `summaries/` | tables written by the pipeline |
 | `plots/` | figures written by the pipeline |
@@ -45,8 +45,17 @@ The plain-language reading is in [`docs/findings.md`](docs/findings.md).
 ## Running it
 
 1. **R packages:** data.table, dplyr, tidyr, readxl, sf, lubridate, mgcv, lme4, DHARMa, ggplot2, patchwork, scales, mapdata.
-2. **Data folder.** Set `SEASCOPE_DATA` in `~/.Renviron` to the folder that holds `sand_lance/mwra/` (the MWRA workbooks). See `settings.R`. Step 04 also needs internet (it downloads the CPR samples) and the `gom-plankton-data-products` repo beside this one.
-3. **Run.** Open `sbnms-sand-lance.Rproj` (scripts run from the repo root), then `source("run_sandlance.R")`. Each step reads the files the earlier steps wrote, so any step can also be run on its own.
+2. **Run.** Open `sbnms-sand-lance.Rproj` (scripts run from the repo root), then `source("run_sandlance.R")`. It runs from the committed copies in `inputs/`: no other repo, no data folder and no internet needed, and it reproduces the committed results. Each step reads the files the earlier steps wrote, so any step can also be run on its own.
+3. **MWRA workbooks (optional).** They are not public. With `SEASCOPE_DATA` set in `~/.Renviron` to the folder that holds `sand_lance/mwra/` (see `settings.R`), step 03 rebuilds the MWRA index from them. Without them, step 03 refits the station F22 index from its committed sampling events, which gives the same index.
+
+## Updating the inputs
+
+The inputs change only when you choose. `R/00_refresh_inputs.R`:
+- copies from `gom-plankton-data-products` and `gom-particle-tracking`, if they sit beside this repo or are set in `settings.R`, taking each repo's last commit;
+- downloads the CPR samples and the bathymetry from ERDDAP;
+- reports every input as unchanged, changed (rows before and after) or kept (source not reachable).
+
+It replaces nothing until `APPLY <- TRUE` is set at its top. After applying, rerun `run_sandlance.R` from the top and commit `inputs/` with the results. If the source repos or servers are gone, the committed copies still run the pipeline.
 
 ## Related repositories
 
