@@ -97,6 +97,50 @@
   code { font-size: 0.88em; background: #f2f2f2; padding: 0.05rem 0.3rem; border-radius: 3px; }
   footer { font-size: 0.88rem; color: #555; padding: 0 0 3rem; }
   footer p { margin-bottom: 0.5rem; }
+
+  /* ---- Printing and the PDF version -------------------------------------
+     These rules change only the printed page, and the PDF made from it by
+     site/make_pdf.sh: letter pages with page numbers, no section menu,
+     colours kept, a heading kept with what follows it, and each figure kept
+     with its caption. The screen layout is unchanged. */
+  .print-only, .print-only-inline { display: none; }
+  @page {
+    size: letter;
+    margin: 0.55in 0.6in 0.6in;
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 8pt;
+      color: #777;
+    }
+  }
+  @media print {
+    html { font-size: 13.5px; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff; line-height: 1.45; }
+    nav.toc, .screen-only { display: none; }
+    .print-only { display: block; }
+    .print-only-inline { display: inline; }
+    .wrap { max-width: none; padding: 0; }
+    header { padding: 1.1rem 1.3rem 1rem; border-radius: 6px; }
+    header .wrap { flex-wrap: nowrap; }
+    header .text { flex: 1 1 auto; }
+    header .art img.fish { width: 160px; height: 56px; }
+    header .art img.calanus { width: 115px; }
+    main { padding: 1.1rem 0 0; }
+    section { border: none; border-radius: 0; padding: 0; margin: 0 0 1.5rem; }
+    h2 { border-bottom: 2px solid #1d3a52; padding-bottom: 0.2rem; }
+    h2, h3 { break-after: avoid; }
+    figure, .pair, .pair-wide, .hyp, .key, .link-box, tr, li { break-inside: avoid; }
+    p { orphans: 3; widows: 3; }
+    .pair { grid-template-columns: 1fr 1fr; }
+    .pair-wide { grid-template-columns: 3fr 2fr; }
+    .hyp { grid-template-columns: 1fr 1fr; }
+    figure img { border: none; width: auto; max-width: 100%; max-height: 3.5in; margin: 0 auto; }
+    .pair figure img, .pair-wide figure img { max-height: 3.1in; }
+    #availability table { break-inside: avoid; }
+    footer { padding: 0.6rem 0 0; border-top: 1px solid #ccc; }
+  }
 </style>
 </head>
 <body>
@@ -107,6 +151,8 @@
       <h1>Sand lance foraging habitat on Stellwagen Bank: <em>Calanus finmarchicus</em> supply, winter temperature and the limits of the trawl record</h1>
       <div class="authors">Cameron Thompson (NERACOOS), with collaborators at Woods Hole Oceanographic Institution, Stellwagen Bank National Marine Sanctuary and the University of Maine (<a href="#team" style="color:#fff">project team</a>)</div>
       <div class="venue">NOAA Climate Program Office project: Vulnerability of Stellwagen Bank National Marine Sanctuary to climate-driven zooplankton changes in the Gulf of Maine</div>
+      <div class="venue screen-only"><a href="site/sbnms_sand_lance_project_page.pdf" style="color:#fff">PDF version of this page</a></div>
+      <div class="venue print-only">Web version, with links to the code and data: <a href="https://sea-scope.github.io/sbnms-sand-lance/" style="color:#fff; white-space:nowrap">sea-scope.github.io/sbnms-sand-lance</a></div>
     </div>
     <div class="art">
       <div class="disc"><img class="fish" src="site/img/sand_lance.png" alt="Northern sand lance illustration"></div>
@@ -178,7 +224,7 @@
   </figure>
   <figure>
     <img src="site/img/backward_tracking_2005.gif" loading="lazy" alt="Animation of particles tracked backward from Stellwagen Bank over the EcoMon strata, spring 2005">
-    <figcaption>Particles tracked backward from Stellwagen Bank in spring 2005, one frame per release day, shown 5–30 days before they arrived: where the water arriving on the bank came from. Numbers are the EcoMon strata used to bin particle positions; symbols are the time-series stations. From Thompson et al. (2025).</figcaption>
+    <figcaption>Particles tracked backward from Stellwagen Bank in spring 2005, one frame per release day<span class="print-only-inline"> (an animation on the web page; the first frame is shown here)</span>, shown 5–30 days before they arrived: where the water arriving on the bank came from. Numbers are the EcoMon strata used to bin particle positions; symbols are the time-series stations. From Thompson et al. (2025).</figcaption>
   </figure>
   <p>Most of the water reaching the bank in spring comes down the coast through stratum 36, with a smaller share from the coast of Maine (stratum 40) and little from Wilkinson Basin (stratum 37). Connectivity varies widely from year to year, and over the record the stratum 40 share rose while the stratum 37 share fell (Thompson et al. 2025). Buoy records from 2000–2019 show a weakening Maine Coastal Current with more south-westerly winds (Burkholder et al. 2024), so the delivery of <em>Calanus</em> to the bank is itself exposed to climate change.</p>
   <figure>
@@ -392,6 +438,7 @@
     <li><a href="https://github.com/sea-scope/sbnms-sand-lance/blob/main/docs/methods.md">Methods</a>: data, indicators, models and the reason for each choice.</li>
     <li><a href="https://github.com/sea-scope/sbnms-sand-lance/blob/main/docs/results.md">Results</a>: every statistical result, step by step.</li>
     <li><a href="https://github.com/sea-scope/sbnms-sand-lance/tree/main/plots">All figures</a> from the analysis pipeline.</li>
+    <li class="screen-only"><a href="site/sbnms_sand_lance_project_page.pdf">PDF version</a> of this page.</li>
   </ul>
   <p>Related: <a href="https://github.com/sea-scope/gom-particle-tracking">particle tracking</a>, <a href="https://github.com/sea-scope/gom-plankton-data-products">plankton data products</a>, and the companion study of <a href="https://sea-scope.github.io/gmb-narw-foraging/">right whale foraging habitat in Grand Manan Basin</a>.</p>
   <h3>References</h3>

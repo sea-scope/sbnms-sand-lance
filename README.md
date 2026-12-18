@@ -2,7 +2,7 @@
 
 Northern sand lance (*Ammodytes dubius*) are a forage fish on Stellwagen Bank, in Stellwagen Bank National Marine Sanctuary: humpback whales, seabirds and predatory fish feed on them, and their numbers on the bank vary widely from year to year. This repository asks whether that variation, measured by the NOAA spring bottom trawl survey, follows **the copepod prey the parents fed on** three to four years earlier, **the delivery of that prey onto the bank** by currents, **winter temperature** at the sanctuary, or **bottom temperature** at the tow. It applies the shelf-wide framework of Suca et al. (2021) at the scale of one bank, with delivery measured by particle tracking (Thompson et al. 2025).
 
-**Project page:** <https://sea-scope.github.io/sbnms-sand-lance/>
+**Project page:** <https://sea-scope.github.io/sbnms-sand-lance/> ([PDF version](site/sbnms_sand_lance_project_page.pdf))
 
 ## What it found
 
@@ -34,6 +34,7 @@ The plain-language reading is in [`docs/findings.md`](docs/findings.md).
 | `plots/` | figures written by the pipeline |
 | `docs/` | findings, methods, results |
 | `index.html`, `site/img/` | the project page and its images (served by GitHub Pages); the figures in `site/img/` are copies from `plots/` |
+| `site/sbnms_sand_lance_project_page.pdf` | the project page as a PDF, made by `sh site/make_pdf.sh` (Chrome, following the page's print rules); rebuild it after any change to the page |
 
 ## Data terms
 
