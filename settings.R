@@ -9,7 +9,7 @@
 ## Three things are optional, and only matter to a maintainer:
 ##
 ##   SEASCOPE_DATA                 the sea-scope-data folder that holds the
-##                                 MWRA zooplankton workbooks (not public).
+##                                 MWRA zooplankton workbooks (not redistributed).
 ##                                 With it, step 03 rebuilds the MWRA index from
 ##                                 the workbooks; without it, step 03 refits the
 ##                                 F22 index from the committed sampling events.

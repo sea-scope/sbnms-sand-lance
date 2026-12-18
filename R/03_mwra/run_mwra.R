@@ -14,7 +14,7 @@
 ## F29 is built the same way for comparison and is not a model input.
 ##
 ## TWO WAYS TO RUN
-##   The MWRA workbooks are not public, so they are not in the repo (settings.R).
+##   The MWRA workbooks are not redistributed, so they are not in the repo (settings.R).
 ##   - Workbooks found (SEASCOPE_DATA set): the full build, steps 1-4, for both
 ##     stations.
 ##   - Workbooks not found: F22 is refitted from its committed sampling events

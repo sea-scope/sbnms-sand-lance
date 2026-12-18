@@ -239,7 +239,7 @@ for (i in seq_len(nrow(downloads))) {
 ## new md5 and date. Edit its source_version in the log by hand (who sent it,
 ## when).
 ##
-## MWRA workbooks: not public, never in the repo. They come from MWRA on
+## MWRA workbooks: not redistributed, never in the repo. They come from MWRA on
 ## request; settings.R points at them (SEASCOPE_DATA). Step 03 rebuilds the
 ## MWRA index from them when they are found, and otherwise refits F22 from the
 ## committed events. Nothing to copy here.

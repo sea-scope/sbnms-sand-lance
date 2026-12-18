@@ -9,7 +9,7 @@
 ## internet, and reproduces the committed results.
 ##
 ## Optional: with SEASCOPE_DATA set (settings.R), step 03 rebuilds the MWRA
-## index from the MWRA workbooks, which are not public; without it, step 03
+## index from the MWRA workbooks (not redistributed); without it, step 03
 ## refits the F22 index from the committed sampling events.
 ##
 ## Updating the inputs is a separate, deliberate step: R/00_refresh_inputs.R

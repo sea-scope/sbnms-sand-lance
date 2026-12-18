@@ -2,7 +2,7 @@
 
 Northern sand lance (*Ammodytes dubius*) are a forage fish on Stellwagen Bank, in Stellwagen Bank National Marine Sanctuary: humpback whales, seabirds and predatory fish feed on them, and their numbers on the bank vary widely from year to year. This repository asks whether that variation, measured by the NOAA spring bottom trawl survey, follows **the copepod prey the parents fed on** three to four years earlier, **the delivery of that prey onto the bank** by currents, **winter temperature** at the sanctuary, or **bottom temperature** at the tow. It applies the shelf-wide framework of Suca et al. (2021) at the scale of one bank, with delivery measured by particle tracking (Thompson et al. 2025).
 
-**Project page:** <https://sea-scope.github.io/sbnms-sand-lance/> ([PDF version](site/sbnms_sand_lance_project_page.pdf))
+**Project page:** <https://sea-scope.github.io/sbnms-sand-lance/> ([PDF version](site/sbnms_sand_lance_project_page.pdf), archived at <https://doi.org/10.5281/zenodo.25396664>)
 
 ## What it found
 
@@ -39,7 +39,7 @@ The plain-language reading is in [`docs/findings.md`](docs/findings.md).
 ## Data terms
 
 - **NEFSC bottom trawl survey:** the station and catch tables are NOAA's public survey data (InPort items 22560 and 22561) and are in `inputs/nefsc_survey/`.
-- **MWRA zooplankton:** the Massachusetts Water Resources Authority workbooks are not public. They live outside the repo (`settings.R`), and the sample-level tables extracted from them (`data/environmental/mwra/raw/`) are never committed (`.gitignore`). The prepared tables for station F22 (sampling events, seasonal curve, event anomalies, annual index) and its figures are included.
+- **MWRA zooplankton:** station F22 data come from the Massachusetts Water Resources Authority (MWRA) outfall monitoring program (workbook of 2025-12-29). MWRA provides the raw data on request; the workbooks are not redistributed here. They live outside the repo (`settings.R`), and the sample-level tables extracted from them (`data/environmental/mwra/raw/`) are never committed (`.gitignore`). The prepared tables for station F22 (sampling events, seasonal curve, event anomalies, annual index) and its figures are included, with credit to MWRA.
 - **Station F29** (Center for Coastal Studies, Cape Cod Bay) is in the same workbook and is built for comparison only: its figures are included, its tables are not.
 - **Everything else** is public or built from public data; sources in [`inputs/MANIFEST.md`](inputs/MANIFEST.md).
 
@@ -47,7 +47,7 @@ The plain-language reading is in [`docs/findings.md`](docs/findings.md).
 
 1. **R packages:** data.table, dplyr, tidyr, readxl, sf, lubridate, mgcv, lme4, DHARMa, ggplot2, patchwork, scales, mapdata.
 2. **Run.** Open `sbnms-sand-lance.Rproj` (scripts run from the repo root), then `source("run_sandlance.R")`. It runs from the committed copies in `inputs/`: no other repo, no data folder and no internet needed, and it reproduces the committed results. Each step reads the files the earlier steps wrote, so any step can also be run on its own.
-3. **MWRA workbooks (optional).** They are not public. With `SEASCOPE_DATA` set in `~/.Renviron` to the folder that holds `sand_lance/mwra/` (see `settings.R`), step 03 rebuilds the MWRA index from them. Without them, step 03 refits the station F22 index from its committed sampling events, which gives the same index.
+3. **MWRA workbooks (optional).** They are not redistributed here (MWRA provides the raw data on request). With `SEASCOPE_DATA` set in `~/.Renviron` to the folder that holds `sand_lance/mwra/` (see `settings.R`), step 03 rebuilds the MWRA index from them. Without them, step 03 refits the station F22 index from its committed sampling events, which gives the same index.
 
 ## Updating the inputs
 
@@ -81,7 +81,13 @@ We thank the Massachusetts Water Resources Authority (MWRA) for providing the zo
 
 ## Funding
 
-NOAA Climate Program Office (NA22OAR4310557).
+This work was supported by the NOAA Climate Program Office under award NA22OAR4310557 to NERACOOS, with subawards to the University of Maine and the Woods Hole Oceanographic Institution.
+
+These data and related items of information have not been formally disseminated by NOAA, and do not represent any agency determination, view, or policy.
+
+## License
+
+Code (`run_sandlance.R`, `settings.R`, `R/`): MIT. Prepared data, results, figures, documents and the project page: CC BY 4.0. Third-party inputs keep their own terms. See [`LICENSE`](LICENSE); to cite, see [`CITATION.cff`](CITATION.cff).
 
 **Maintainer:** Cameron Thompson, NERACOOS
 

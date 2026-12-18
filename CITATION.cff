@@ -1,0 +1,69 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+type: software
+title: "Sand lance foraging habitat on Stellwagen Bank: analysis code and data"
+version: 1.0.0
+authors:
+  - family-names: Thompson
+    given-names: Cameron R. S.
+    affiliation: NERACOOS
+abstract: >-
+  Code, data, results and documentation for an analysis of whether
+  year-to-year variation in northern sand lance (Ammodytes dubius) on
+  Stellwagen Bank, in Stellwagen Bank National Marine Sanctuary, follows the
+  copepod prey, chiefly Calanus finmarchicus, that the parent fish fed on
+  three to four years earlier, the delivery of that prey onto the bank by
+  currents, or winter and bottom temperature. Sand lance are measured by the
+  NOAA Northeast Fisheries Science Center spring bottom trawl survey. The work
+  follows Thompson et al. (2025, Frontiers in Marine Science,
+  https://doi.org/10.3389/fmars.2025.1527073). Project page:
+  https://sea-scope.github.io/sbnms-sand-lance/ (PDF copy:
+  https://doi.org/10.5281/zenodo.25396664). This work was supported by the
+  NOAA Climate Program Office under award NA22OAR4310557 to NERACOOS, with
+  subawards to the University of Maine and the Woods Hole Oceanographic
+  Institution. These data and related items of information have not been
+  formally disseminated by NOAA, and do not represent any agency
+  determination, view, or policy.
+keywords:
+  - sand lance
+  - Ammodytes dubius
+  - Calanus finmarchicus
+  - Stellwagen Bank National Marine Sanctuary
+  - Gulf of Maine
+  - forage fish
+  - zooplankton
+  - particle tracking
+  - connectivity
+  - bottom trawl survey
+license: CC-BY-4.0
+repository-code: "https://github.com/sea-scope/sbnms-sand-lance"
+url: "https://sea-scope.github.io/sbnms-sand-lance/"
+references:
+  - type: report
+    title: "Sand lance foraging habitat on Stellwagen Bank: Calanus finmarchicus supply, winter temperature and the limits of the trawl record"
+    authors:
+      - family-names: Thompson
+        given-names: Cameron R. S.
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.25396664
+  - type: article
+    title: "Modeling the advective supply of Calanus finmarchicus to Stellwagen Bank as an indicator of sand lance foraging habitat, and the climate vulnerability of a National Marine Sanctuary"
+    authors:
+      - family-names: Thompson
+        given-names: Cameron R. S.
+      - family-names: Honda
+        given-names: Isabel A.
+      - family-names: Kritzer
+        given-names: Jacob P.
+      - family-names: Motyka
+        given-names: Jackie
+      - family-names: Runge
+        given-names: Jeffrey A.
+      - family-names: Ji
+        given-names: Rubao
+    journal: Frontiers in Marine Science
+    volume: 12
+    year: 2025
+    doi: 10.3389/fmars.2025.1527073

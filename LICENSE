@@ -1,0 +1,33 @@
+This repository is distributed under two licenses.
+
+Code. The R scripts (run_sandlance.R, settings.R and everything under R/) are licensed under the MIT License, below.
+
+Everything else produced for this project, including the prepared data (data/), results tables (summaries/), figures (plots/), documents (docs/ and the README files) and the project page (index.html and site/), is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+Third-party data keep their own terms. The copies in inputs/ come from the sources listed in inputs/MANIFEST.md; the NOAA Northeast Fisheries Science Center bottom trawl survey tables (inputs/nefsc_survey/) are U.S. Government data. The station F22 tables in data/environmental/mwra/prepared/ are derived from Massachusetts Water Resources Authority (MWRA) monitoring data; credit MWRA when using them. The raw data are available from MWRA.
+
+These data and related items of information have not been formally disseminated by NOAA, and do not represent any agency determination, view, or policy.
+
+-------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Northeastern Regional Association of Coastal Ocean Observing Systems (NERACOOS)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

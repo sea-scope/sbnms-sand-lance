@@ -34,7 +34,7 @@
 source("settings.R")             # MWRA_XLSX, MWRA_CFIN_CTD_XLSX: outside the repo
 source("R/03_mwra/mwra_config.R")   # MWRA_RAW_DIR
 
-## The workbooks are not public. Without them this step cannot run; run_mwra.R
+## The workbooks are not in the repo. Without them this step cannot run; run_mwra.R
 ## then refits F22 from the committed events instead (see run_mwra.R).
 if (!MWRA_AVAILABLE) {
   stop("MWRA workbooks not found. Set SEASCOPE_DATA in ~/.Renviron (settings.R), ",

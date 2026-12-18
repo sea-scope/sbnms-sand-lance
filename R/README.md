@@ -38,7 +38,7 @@ Steps 03 and 04 are four scripts each (ingest, prepare, fit, plot), run by their
 | Input | From |
 |---|---|
 | `inputs/nefsc_survey/` | NEFSC bottom trawl survey station (SVSTA) and catch (SVCAT) tables, fall and spring; NOAA InPort 22560 and 22561 |
-| MWRA zooplankton workbook and sample list | MWRA monitoring (F22) and Center for Coastal Studies (F29); not public, outside the repo (`settings.R`) |
+| MWRA zooplankton workbook and sample list | MWRA monitoring (F22) and Center for Coastal Studies (F29); not redistributed (MWRA provides the raw data on request), outside the repo (`settings.R`) |
 | `inputs/data_products/` | satellite SST, DFO *Calanus* biomass, WBTS and CMTS sentinel files, sanctuary, 40 m bank and EcoMon strata polygons; `gom-plankton-data-products` |
 | `inputs/particle_tracking/` | backward and forward connectivity, 15 m, 1978–2016; `gom-particle-tracking` |
 | `inputs/cpr/` | CPR sample list and *C. finmarchicus* rows, NERACOOS ERDDAP (`gom_cpr_zooplankton_full`, GMRI) |

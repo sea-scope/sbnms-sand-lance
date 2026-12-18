@@ -1,6 +1,6 @@
 # Inputs: where each file comes from
 
-Every input the pipeline reads is a committed copy in this folder, except the MWRA zooplankton workbooks, which are not public. A fresh clone therefore runs `run_sandlance.R` with no other repo, no data folder and no internet, and reproduces the committed results. Without the MWRA workbooks, step 03 refits the station F22 index from its committed sampling events (`data/environmental/mwra/prepared/MWRA_F22_events.csv`).
+Every input the pipeline reads is a committed copy in this folder, except the MWRA zooplankton workbooks, which are not redistributed here (MWRA provides the raw data on request). A fresh clone therefore runs `run_sandlance.R` with no other repo, no data folder and no internet, and reproduces the committed results. Without the MWRA workbooks, step 03 refits the station F22 index from its committed sampling events (`data/environmental/mwra/prepared/MWRA_F22_events.csv`).
 
 **Versions.** [`inputs_log.csv`](inputs_log.csv) has one row per copy: its source (repo and path, or URL), the version taken (the source repo's last commit that changed the file, or the download date), its md5 and size, and when it was recorded.
 
